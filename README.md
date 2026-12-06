@@ -1,7 +1,7 @@
 # DS2A-G8
 OOP final project of group DS2A-G8
 
-## Project Title: Statly: A Python Statistics Library
+## Project Title: Statly - A Python Statistics Library
 
 ## Project Overview
 
@@ -216,7 +216,9 @@ The UML class diagram is in `uml.md`. It shows:
 ## Group Information
 
 **Course:** Object-Oriented Programming
+
 **Section:** DS2A
+
 **Group:** 8
 
 ### Members
