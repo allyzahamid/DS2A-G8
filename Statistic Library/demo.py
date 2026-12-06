@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import os
 import sys
 
@@ -210,10 +210,3 @@ except TypeError as error:
     print("[1, 'a', 3] was rejected:", error)
 
 print("\n===== DEMO COMPLETED =====")
-=======
-ako = 10
-if ako == 10:
-    print("balik na tayo")
-else:
-    print("ambot nmo")
->>>>>>> a72ede3e00dc768092a0945d490ef3b7c914bbc1
