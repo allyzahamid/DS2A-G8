@@ -1,14 +1,11 @@
 # DS2A-G8
-
 OOP final project of group DS2A-G8
 
-**Project Title:** Statistic Library
-
----
+## Project Title: Statly: A Python Statistics Library
 
 ## Project Overview
 
-**Statistic Library** is a Python library made up of reusable classes and methods for common statistical calculations. Instead of writing statistical formulas from scratch, you can import the library and call its methods directly.
+Statly is a Python library made up of reusable classes and methods for common statistical calculations. Instead of writing statistical formulas from scratch, you can import the library and call its methods directly.
 
 The library is organized into four groups of calculations:
 
@@ -17,14 +14,12 @@ The library is organized into four groups of calculations:
 - inferential statistics
 - statistical distributions
 
-All four are built on a shared parent class, so the library also demonstrates the main principles of Object-Oriented Programming (OOP).
-
----
+All four are built on a shared parent class, so the library also demonstrates the main principles of Object-Oriented Programming (OOP): abstraction, encapsulation, inheritance, and polymorphism.
 
 ## Features
 
 ### 1. Core
-Provides the foundation of the library.
+Provides the foundation and shared functionality of the library.
 
 | Class | Description |
 |---|---|
@@ -32,7 +27,7 @@ Provides the foundation of the library.
 | `DataValidator` | Checks that input data is a non-empty list or tuple of numbers before a calculation runs. |
 
 ### 2. Descriptive Statistics (`DescriptiveStatistics`)
-Summarizes a dataset.
+Summarizes and describes a dataset.
 
 | Method | Description |
 |---|---|
@@ -44,13 +39,16 @@ Summarizes a dataset.
 | `calculate_standard_deviation(data)` | Returns the sample standard deviation (needs at least 2 values) |
 
 ### 3. Probability Calculations (`ProbabilityCalculations`)
+Calculates the likelihood of an event happening.
 
 | Method | Description |
 |---|---|
 | `calculate_probability(favorable, total)` | Returns favorable outcomes divided by total outcomes |
-| `calculate_complement(probability)` | Returns the probability that an event will **not** happen (1 − p) |
+| `calculate_complement(probability)` | Returns the probability that an event will not happen (1 − p) |
+| `calculate_joint_probability(probability1, probability2)` | Returns the probability of two independent events happening together (p1 × p2) |
 
 ### 4. Inferential Statistics (`InferentialStatistics`)
+Uses sample data to make conclusions or estimates about a larger population.
 
 | Method | Description |
 |---|---|
@@ -58,29 +56,26 @@ Summarizes a dataset.
 | `perform_t_test(group1, group2)` | Performs an independent samples t-test between two groups |
 
 ### 5. Statistical Distributions (`StatisticalDistributions`)
+Calculates probabilities using different distribution models.
 
 | Method | Description |
 |---|---|
-| `normal_distribution(x, mean=0, standard_deviation=1)` | Returns the normal probability density at `x` |
-| `binomial_distribution(x, trials, probability)` | Returns the probability of exactly `x` successes in a given number of trials |
-| `poisson_distribution(x, rate)` | Returns the probability of exactly `x` events given an average rate |
+| `normal_distribution(x, mean=0, standard_deviation=1)` | Returns the normal probability density at x |
+| `binomial_distribution(x, trials, probability)` | Returns the probability of exactly x successes in a given number of trials |
+| `poisson_distribution(x, rate)` | Returns the probability of exactly x events given an average rate |
 
 Each class also raises a clear error message (`TypeError` or `ValueError`) when it receives invalid input, such as an empty list, non-numeric values, or a probability outside 0 to 1.
-
----
 
 ## OOP Concepts Implemented
 
 | Concept | Where it is used |
 |---|---|
-| **Classes and Objects** | Each statistical area is a class. Objects are created in `main.py`, for example `descriptive = DescriptiveStatistics()`. |
-| **Abstraction** | `StatisticalMethod` inherits from Python's `ABC` and declares `calculate()` as an `@abstractmethod`, so it cannot be used directly and every child class must implement `calculate()`. |
-| **Inheritance** | `DescriptiveStatistics`, `ProbabilityCalculations`, `InferentialStatistics` and `StatisticalDistributions` all inherit from `StatisticalMethod`. |
-| **Encapsulation** | The class name is stored in a protected attribute `_name` and read through the `name` property. The validator is stored in a private attribute `__validator`. |
-| **Polymorphism** | Every child class overrides `calculate()` in its own way: the mean for `DescriptiveStatistics`, a probability for `ProbabilityCalculations`, a confidence interval for `InferentialStatistics`, and a Poisson probability for `StatisticalDistributions`. |
-| **Composition** | `DescriptiveStatistics` and `InferentialStatistics` each contain a `DataValidator` object and use it to check data before calculating. |
-
----
+| Classes and Objects | Each statistical area is a class. Objects are created in `main.py`, for example `descriptive = DescriptiveStatistics()`. |
+| Abstraction | `StatisticalMethod` inherits from Python's `ABC` and declares `calculate()` as an `@abstractmethod`, so it cannot be used directly and every child class must implement `calculate()`. |
+| Inheritance | `DescriptiveStatistics`, `ProbabilityCalculations`, `InferentialStatistics` and `StatisticalDistributions` all inherit from `StatisticalMethod`. |
+| Encapsulation | The class name is stored in a protected attribute `_name` and read through the `name` property. |
+| Polymorphism | Every child class overrides `calculate()` in its own way: the mean for `DescriptiveStatistics`, a probability for `ProbabilityCalculations`, a confidence interval for `InferentialStatistics`, and a Poisson probability for `StatisticalDistributions`. |
+| Class that uses another class | `DataValidator` is used by the statistical classes to check data before calculating. |
 
 ## Project Structure
 
@@ -112,40 +107,36 @@ DS2A-G8/
 └── README.md
 ```
 
----
-
 ## Installation and Setup
 
 ### Requirements
 - Python 3
-- [SciPy](https://scipy.org/) (used by the inferential statistics and distributions modules)
+- SciPy (used by the inferential statistics and distributions modules)
 
 ### Steps
 
-1. **Clone the repository**
-   ```bash
+1. Clone the repository
+   ```
    git clone https://github.com/allyzahamid/DS2A-G8.git
    ```
-
-2. **Go to the project folder** (the quotes are needed because the folder name has a space)
-   ```bash
+2. Go to the project folder (the quotes are needed because the folder name has a space)
+   ```
    cd "DS2A-G8/Statistic Library"
    ```
-
-3. **Install SciPy**
-   ```bash
+3. Install SciPy
+   ```
    pip install scipy
    ```
-
----
 
 ## How to Use
 
 ### Run the demo program
 From inside the `Statistic Library` folder, run:
-```bash
+
+```
 python main.py
 ```
+
 This runs every class and prints the results to the terminal.
 
 ### Use the library in your own code
@@ -167,6 +158,7 @@ print(descriptive.calculate_standard_deviation(data))
 
 probability = ProbabilityCalculations()
 print(probability.calculate_probability(3, 10))    # 0.3
+print(probability.calculate_joint_probability(0.5, 0.4))  # 0.2
 
 inferential = InferentialStatistics()
 print(inferential.calculate_confidence_interval(data))
@@ -174,8 +166,6 @@ print(inferential.calculate_confidence_interval(data))
 distributions = StatisticalDistributions()
 print(distributions.binomial_distribution(3, 10, 0.5))
 ```
-
----
 
 ## Sample Output
 
@@ -214,18 +204,14 @@ Distributions Name: StatisticalDistributions
 ===== TEST COMPLETED =====
 ```
 
----
-
 ## Project Documentation
 
 ### UML Class Diagram
-The UML class diagram is in [`uml.md`](uml.md). It shows:
+The UML class diagram is in `uml.md`. It shows:
 
 - `StatisticalMethod` as the abstract parent class
 - the four statistical classes that inherit from it
 - the `DataValidator` class used for checking input data
-
----
 
 ## Group Information
 
@@ -239,9 +225,3 @@ The UML class diagram is in [`uml.md`](uml.md). It shows:
 - Janar Daleon
 - Amielle James Nicolas
 - Marie Eugenie Tesocan
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
