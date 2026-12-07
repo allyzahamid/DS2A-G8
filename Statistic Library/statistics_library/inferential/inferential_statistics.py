@@ -1,6 +1,9 @@
-from scipy import stats
+from collections import namedtuple
 from ..core.statistical_method import StatisticalMethod
 from ..core.data_validator import DataValidator
+from ..core import _math
+
+TTestResult = namedtuple("TTestResult", ["statistic", "pvalue", "df"])
 
 class InferentialStatistics(StatisticalMethod):
     """Perform inferential statistical calculations."""
@@ -15,7 +18,7 @@ class InferentialStatistics(StatisticalMethod):
         
         return self.calculate_confidence_interval(data)
 
-    def calculate_confidence_interval(self, data, confidence=0.95):
+    def confidence_interval(self, data, confidence=0.95):
         """Calculate the confidence interval."""
         self.__validator.validate_data(data)
 
@@ -32,7 +35,7 @@ class InferentialStatistics(StatisticalMethod):
             scale=stats.sem(data)
         )
 
-    def perform_t_test(self, group1, group2):
+    def t_test(self, group1, group2):
         """Perform an independent samples t-test."""
         self.__validator.validate_data(group1)
         self.__validator.validate_data(group2)
