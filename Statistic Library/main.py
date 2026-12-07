@@ -21,24 +21,24 @@ print("===== STATISTICS LIBRARY TEST =====")
 # 1. Descriptive Statistics
 print("\n1. DESCRIPTIVE STATISTICS")
 
-print("Mean:", descriptive.calculate_mean(data))
-print("Median:", descriptive.calculate_median(data))
-print("Mode:", descriptive.calculate_mode(data))
-print("Range:", descriptive.calculate_range(data))
-print("Variance:", descriptive.calculate_variance(data))
-print("Standard Deviation:", descriptive.calculate_standard_deviation(data))
+print("Mean:", descriptive.mean(data))
+print("Median:", descriptive.median(data))
+print("Mode:", descriptive.mode(data))
+print("Range:", descriptive.range(data))
+print("Variance:", descriptive.variance(data))
+print("Standard Deviation:", descriptive.standard_deviation(data))
 
 # 2. Probability Calculations
 print("\n2. PROBABILITY CALCULATIONS")
 
-print("Probability:", probability.calculate_probability(3, 10))
-print("Complement:", probability.calculate_complement(0.3))
+print("Probability:", probability.probability(3, 10))
+print("Complement:", probability.complement(0.3))
 
 # 3. Inferential Statistics
 print("\n3. INFERENTIAL STATISTICS")
 
-print("Confidence Interval:", inferential.calculate_confidence_interval(data))
-print("T-Test:", inferential.perform_t_test(
+print("Confidence Interval:", inferential.confidence_interval(data))
+print("T-Test:", inferential.t_test(
     [10, 20, 30, 40, 50],
     [15, 25, 35, 45, 55]
 ))
