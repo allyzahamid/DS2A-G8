@@ -1,7 +1,5 @@
-# DS2A-G8
-OOP final project of group DS2A-G8
-
 ## Project Title: Statly - A Python Statistics Library
+OOP final project of group DS2A-G8
 
 ## Project Overview
 
