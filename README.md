@@ -31,29 +31,29 @@ Summarizes and describes a dataset.
 
 | Method | Description |
 |---|---|
-| `calculate_mean(data)` | Returns the average |
-| `calculate_median(data)` | Returns the middle value |
-| `calculate_mode(data)` | Returns the most frequent value |
-| `calculate_range(data)` | Returns the highest value minus the lowest value |
-| `calculate_variance(data)` | Returns the sample variance (needs at least 2 values) |
-| `calculate_standard_deviation(data)` | Returns the sample standard deviation (needs at least 2 values) |
+| `mean(data)` | Returns the average |
+| `median(data)` | Returns the middle value |
+| `mode(data)` | Returns the most frequent value |
+| `range(data)` | Returns the highest value minus the lowest value |
+| `variance(data)` | Returns the sample variance (needs at least 2 values) |
+| `standard_deviation(data)` | Returns the sample standard deviation (needs at least 2 values) |
 
 ### 3. Probability Calculations (`ProbabilityCalculations`)
 Calculates the likelihood of an event happening.
 
 | Method | Description |
 |---|---|
-| `calculate_probability(favorable, total)` | Returns favorable outcomes divided by total outcomes |
-| `calculate_complement(probability)` | Returns the probability that an event will not happen (1 − p) |
-| `calculate_joint_probability(probability1, probability2)` | Returns the probability of two independent events happening together (p1 × p2) |
+| `probability(favorable, total)` | Returns favorable outcomes divided by total outcomes |
+| `complement(probability)` | Returns the probability that an event will not happen (1 − p) |
+| `joint_probability(probability1, probability2)` | Returns the probability of two independent events happening together (p1 × p2) |
 
 ### 4. Inferential Statistics (`InferentialStatistics`)
 Uses sample data to make conclusions or estimates about a larger population.
 
 | Method | Description |
 |---|---|
-| `calculate_confidence_interval(data, confidence=0.95)` | Returns the confidence interval for the mean using the t-distribution |
-| `perform_t_test(group1, group2)` | Performs an independent samples t-test between two groups |
+| `confidence_interval(data, confidence=0.95)` | Returns the confidence interval for the mean using the t-distribution |
+| `t_test(group1, group2)` | Performs an independent samples t-test between two groups |
 
 ### 5. Statistical Distributions (`StatisticalDistributions`)
 Calculates probabilities using different distribution models.
