@@ -153,15 +153,15 @@ from statistics_library import (
 data = [10, 20, 30, 40, 50]
 
 descriptive = DescriptiveStatistics()
-print(descriptive.calculate_mean(data))           # 30
-print(descriptive.calculate_standard_deviation(data))
+print(descriptive.mean(data))           # 30
+print(descriptive.standard_deviation(data))
 
 probability = ProbabilityCalculations()
-print(probability.calculate_probability(3, 10))    # 0.3
-print(probability.calculate_joint_probability(0.5, 0.4))  # 0.2
+print(probability.probability(3, 10))    # 0.3
+print(probability.joint_probability(0.5, 0.4))  # 0.2
 
 inferential = InferentialStatistics()
-print(inferential.calculate_confidence_interval(data))
+print(inferential.confidence_interval(data))
 
 distributions = StatisticalDistributions()
 print(distributions.binomial_distribution(3, 10, 0.5))
