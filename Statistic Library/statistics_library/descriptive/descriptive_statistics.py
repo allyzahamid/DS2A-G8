@@ -14,27 +14,33 @@ class DescriptiveStatistics(StatisticalMethod):
         """Calculate the mean of the given data."""
         return self.calculate_mean(data)
 
-    def calculate_mean(self, data):
+    def mean(self, data):
         """Calculate the mean."""
         self.__validator.validate_data(data)
         return mean(data)
 
-    def calculate_median(self, data):
+    def median(self, data):
         """Calculate the median."""
         self.__validator.validate_data(data)
         return median(data)
 
-    def calculate_mode(self, data):
+    def sort(self, data, order="asc"):
+        """Return the data sorted from lowest to highest ("asc") or highest to lowest ("desc")."""
+        self.__validator.validate_data(data)
+        self.__check_order(order)
+        return sorted(data, reverse=(order == "desc"))
+
+    def mode(self, data):
         """Calculate the mode."""
         self.__validator.validate_data(data)
         return mode(data)
 
-    def calculate_range(self, data):
+    def range(self, data):
         """Calculate the range."""
         self.__validator.validate_data(data)
         return max(data) - min(data)
 
-    def calculate_variance(self, data):
+    def variance(self, data):
         """Calculate the sample variance."""
         self.__validator.validate_data(data)
 
@@ -43,7 +49,7 @@ class DescriptiveStatistics(StatisticalMethod):
 
         return variance(data)
 
-    def calculate_standard_deviation(self, data):
+    def standard_deviation(self, data):
         """Calculate the sample standard deviation."""
         self.__validator.validate_data(data)
 
@@ -51,3 +57,8 @@ class DescriptiveStatistics(StatisticalMethod):
             raise ValueError("At least two values are required.")
 
         return stdev(data)
+
+ def __check_order(self, order):
+        """Check that order is "asc" or "desc"."""
+        if order not in ("asc", "desc"):
+            raise ValueError('Order must be "asc" or "desc".')
