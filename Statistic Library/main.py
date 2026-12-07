@@ -33,6 +33,8 @@ print("\n2. PROBABILITY CALCULATIONS")
 
 print("Probability:", probability.probability(3, 10))
 print("Complement:", probability.complement(0.3))
+print("Joint_Probability:", probability.joint_probability(0.5, 0.4))   
+print("Joint_Complement:", probability.joint_complement(0.5, 0.4))  
 
 # 3. Inferential Statistics
 print("\n3. INFERENTIAL STATISTICS")
