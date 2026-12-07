@@ -46,6 +46,7 @@ Calculates the likelihood of an event happening.
 | `probability(favorable, total)` | Returns favorable outcomes divided by total outcomes |
 | `complement(probability)` | Returns the probability that an event will not happen (1 − p) |
 | `joint_probability(probability1, probability2)` | Returns the probability of two independent events happening together (p1 × p2) |
+| `joint_complement(probability1, probability2)` | 	Returns the probability that two independent events do not both happen (1 − p1 × p2)
 
 ### 4. Inferential Statistics (`InferentialStatistics`)
 Uses sample data to make conclusions or estimates about a larger population.
