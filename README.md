@@ -36,12 +36,12 @@ Summarizes a dataset.
 
 | Method | Description |
 |---|---|
-| `calculate_mean(data)` | Returns the average |
-| `calculate_median(data)` | Returns the middle value |
-| `calculate_mode(data)` | Returns the most frequent value |
-| `calculate_range(data)` | Returns the highest value minus the lowest value |
-| `calculate_variance(data)` | Returns the sample variance (needs at least 2 values) |
-| `calculate_standard_deviation(data)` | Returns the sample standard deviation (needs at least 2 values) |
+| `mean(data)` | Returns the average |
+| `median(data)` | Returns the middle value |
+| `mode(data)` | Returns the most frequent value |
+| `range(data)` | Returns the highest value minus the lowest value |
+| `variance(data)` | Returns the sample variance (needs at least 2 values) |
+| `standard_deviation(data)` | Returns the sample standard deviation (needs at least 2 values) |
 
 ### 3. Probability Calculations (`ProbabilityCalculations`)
 
@@ -54,8 +54,8 @@ Summarizes a dataset.
 
 | Method | Description |
 |---|---|
-| `calculate_confidence_interval(data, confidence=0.95)` | Returns the confidence interval for the mean using the t-distribution |
-| `perform_t_test(group1, group2)` | Performs an independent samples t-test between two groups |
+| `confidence_interval(data, confidence=0.95)` | Returns the confidence interval for the mean using the t-distribution |
+| `t_test(group1, group2)` | Performs an independent samples t-test between two groups |
 
 ### 5. Statistical Distributions (`StatisticalDistributions`)
 
