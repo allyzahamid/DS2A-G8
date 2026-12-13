@@ -208,11 +208,15 @@ Distributions Name: StatisticalDistributions
 ## Project Documentation
 
 ### UML Class Diagram
-The UML class diagram is in `uml.md`. It shows:
+The UML class diagram is in [`final-uml.md`](final-uml.md). It shows:
 
-- `StatisticalMethod` as the abstract parent class
-- the four statistical classes that inherit from it
-- the `DataValidator` class used for checking input data
+- `Stats_Method` as the abstract parent class, with a protected `data` list, `validate_data()` and `calculate()`
+- four child classes that inherit from it:
+  - `Descriptive`: mean, median, mode, variance and standard deviation
+  - `Probability`: basic probability
+  - `Inferential`: confidence interval and hypothesis testing
+  - `Stats_Dist`: normal, binomial and Poisson distributions
+- a `Validator` class, contained in `Stats_Method` (composition), with `isNumeric()`, `isEmpty()` and `hasInvalid()`
 
 ## Group Information
 
