@@ -1,14 +1,13 @@
 ```mermaid
 classDiagram
-
     class Stats_Method {
         <<abstract>>
-        #data: list
-        +__init__(data)
-        +validate_data()
+        #_data: list
+        #_validator: Validator
+        +data() list
+        +validate() bool
         +calculate()*
     }
-
     class Descriptive {
         +calculate()
         +mean()
@@ -16,36 +15,35 @@ classDiagram
         +mode()
         +variance()
         +std_dev()
+        +sort_data(order)
     }
-
     class Probability {
         +calculate()
         +basic_prob()
+        +validate_prob(value)$
+        +joint_prob(pA, pB)$
+        +joint_comp(pA, pB)$
     }
-
     class Inferential {
         +calculate()
-        +conf_int()
-        +h_test()
+        +mean()
+        +conf_int(confidence)
+        +h_test(pop_mean, alpha)
     }
-
-    class Stats_Dist {
+    class Distributions {
         +calculate()
-        +normal_dist()
-        +binomial_dist()
-        +poisson_dist()
+        +normal_dist(x, mean, std_dev)$
+        +binomial_dist(n, x, p)$
+        +poisson_dist(x, rate)$
     }
-
     class Validator {
-        +isNumeric()
-        +isEmpty()
-        +hasInvalid()
+        +isEmpty(data)
+        +isNumeric(data)
+        +hasInvalid(data)
     }
-
     Stats_Method <|-- Descriptive
     Stats_Method <|-- Probability
     Stats_Method <|-- Inferential
-    Stats_Method <|-- Stats_Dist
-
+    Stats_Method <|-- Distributions
     Stats_Method *-- Validator : contains
-    ```
+```
