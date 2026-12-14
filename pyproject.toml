@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statly-ds2a-g8"
+version = "0.1.0"
+description = "A Python statistics library built with object-oriented programming"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Allyza Nadla Hamid" },
+    { name = "Jewel Andrei Ayudtod" },
+    { name = "Janar Daleon" },
+    { name = "Amielle James Nicolas" },
+    { name = "Marie Eugenie Tesocan" },
+]
+keywords = ["statistics", "library", "OOP"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allyzahamid/DS2A-G8"
+
+[tool.setuptools.packages.find]
+where = ["Statistic Library"]
+include = ["statistics_library*"]
