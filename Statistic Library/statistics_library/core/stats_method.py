@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from statistics_library.core.validator import Validator
-
+from .validator import Validator
 
 class Stats_Method(ABC):
     """Base class for all statistical methods."""
@@ -10,7 +9,7 @@ class Stats_Method(ABC):
 
         # Composition: StatisticalMethod owns a DataValidator object.
         self._validator = Validator()
-        self.validate_data()
+        self.validate()
 
     @property
     def data(self):
