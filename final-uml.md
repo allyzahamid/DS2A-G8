@@ -29,7 +29,7 @@ classDiagram
         +h_test()
     }
 
-    class Stats_Dist {
+    class Distributions {
         +calculate()
         +normal_dist()
         +binomial_dist()
