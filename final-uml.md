@@ -45,7 +45,6 @@ classDiagram
     Stats_Method <|-- Descriptive
     Stats_Method <|-- Probability
     Stats_Method <|-- Inferential
-    Stats_Method <|-- Stats_Dist
-
+    Stats_Method <|-- Distributions
     Stats_Method *-- Validator : contains
     ```
