@@ -148,7 +148,7 @@ def statistical_distributions():
         k = int(input("Enter number of occurrences: "))
 
         print("Poisson Distribution:",
-              distributions.poisson_dist(lam, k))
+              distributions.poisson_dist(k, lam))
 
     except ValueError:
         print("Invalid input.")
