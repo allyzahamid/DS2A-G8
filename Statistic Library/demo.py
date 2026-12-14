@@ -1,13 +1,4 @@
-
-from statistics_library import (
-    Descriptive,
-    Probability,
-    Inferential,
-    Distributions,
-    Validator
-)
-
-
+from statistics_library import (Descriptive, Probability, Inferential, Distributions, Validator)
 # ======================================================
 # 1. DISPLAY HEADER
 # ======================================================
@@ -16,7 +7,6 @@ def display_header():
     print("\n" + "=" * 55)
     print("          STATISTICS LIBRARY DEMONSTRATION")
     print("=" * 55)
-
 
 # ======================================================
 # 2. GET USER DATA
@@ -31,12 +21,9 @@ def get_data():
             if len(data) == 0:
                 print("Please enter at least one number.")
                 continue
-
             return data
-
         except ValueError:
             print("Invalid input! Please enter numbers only.")
-
 
 # ======================================================
 # 3. DATA VALIDATION
@@ -51,7 +38,6 @@ def data_validation():
     print("\nValidation Results:")
     print("Numeric Data:", validator.isNumeric(data))
     print("Has Invalid Values:", validator.hasInvalid(data))
-
 
 # ======================================================
 # 4. DESCRIPTIVE STATISTICS
@@ -74,7 +60,6 @@ def descriptive_statistics():
 
     print("\nComplete Results:")
     print(descriptive.calculate())
-
 
 # ======================================================
 # 5. PROBABILITY CALCULATIONS
@@ -100,7 +85,6 @@ def probability_calculations():
 
     except ValueError:
         print("Invalid probability input.")
-
 
 # ======================================================
 # 6. INFERENTIAL STATISTICS
@@ -135,7 +119,6 @@ def inferential_statistics():
 
     print("\nComplete Results:")
     print(inferential.calculate())
-
 
 # ======================================================
 # 7. STATISTICAL DISTRIBUTIONS
@@ -173,7 +156,6 @@ def statistical_distributions():
     print("\nComplete Normal Distribution Results:")
     print(distributions.calculate())
 
-
 # ======================================================
 # 8. OBJECT-ORIENTED PROGRAMMING
 # ======================================================
@@ -195,7 +177,6 @@ def oop_demonstration():
     print("Validator Object:",
           type(descriptive._validator).__name__)
 
-
 # ======================================================
 # 9. MAIN MENU
 # ======================================================
@@ -203,7 +184,6 @@ def oop_demonstration():
 def main():
 
     while True:
-
         display_header()
 
         print("\nMAIN MENU")
@@ -215,39 +195,29 @@ def main():
         print("5. Statistical Distributions")
         print("6. Object-Oriented Programming")
         print("0. Exit")
-
         print("-" * 55)
 
         choice = input("Enter your choice: ")
-
         if choice == "1":
             data_validation()
-
         elif choice == "2":
             descriptive_statistics()
-
         elif choice == "3":
             probability_calculations()
-
         elif choice == "4":
             inferential_statistics()
-
         elif choice == "5":
             statistical_distributions()
-
         elif choice == "6":
             oop_demonstration()
-
         elif choice == "0":
             print("\nThank you for using the Statistics Library!")
             print("=" * 55)
             break
-
         else:
             print("\nInvalid choice! Please select from 0 to 6.")
 
         input("\nPress ENTER to return to the main menu...")
-
 
 # ======================================================
 # 10. PROGRAM EXECUTION
