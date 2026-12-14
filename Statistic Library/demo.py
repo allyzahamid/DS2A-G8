@@ -1,129 +1,227 @@
-from statistics_library.core.stats_method import Stats_Method
-from statistics_library import (Validator, Descriptive, Probability, Inferential, Distributions,)
+from statistics_library import (Descriptive, Probability, Inferential, Distributions, Validator)
+# ======================================================
+# 1. DISPLAY HEADER
+# ======================================================
 
-validator = Validator()
-descriptive = Descriptive()
-probability = Probability()
-inferential = Inferential()
-distributions = Distributions()
-all_objects = [descriptive, probability, inferential, distributions]
+def display_header():
+    print("\n" + "=" * 55)
+    print("          STATISTICS LIBRARY DEMONSTRATION")
+    print("=" * 55)
 
-scores_a = [72, 85, 90, 66, 78, 85, 92, 70, 85, 60]
-scores_b = [65, 70, 75, 60, 68, 72, 80, 62, 70, 58]
+# ======================================================
+# 2. GET USER DATA
+# ======================================================
 
-def show(label, value, digits=4):
-    """Print a label and a value (rounded if it is a float)."""
-    if isinstance(value, float):
-        value = round(value, digits)
-    print(f"{label}: {value}")
-
-def expect_errors(cases):
-    """Each case is (description, function, *args); the call should fail."""
-    for description, function, *args in cases:
+def get_data():
+    while True:
         try:
-            function(*args)
-            print(f"{description} -> no error")
-        except (TypeError, ValueError) as error:
-            print(f"{description} -> {type(error).__name__}: {error}")
+            values = input("\nEnter numbers separated by commas: ")
+            data = [float(x.strip()) for x in values.split(",")]
 
-print("===== STATISTICS LIBRARY DEMO =====")
-print("Scores A:", scores_a)
-print("Scores B:", scores_b)
+            if len(data) == 0:
+                print("Please enter at least one number.")
+                continue
+            return data
+        except ValueError:
+            print("Invalid input! Please enter numbers only.")
 
-print("\n1. DATA VALIDATION")
-show("List is valid", validator.validate_data(scores_a))
-show("Tuple is valid", validator.validate_data((1, 2.5, 3)))
-expect_errors([
-    ("Empty list", validator.validate_data, []),
-    ("String", validator.validate_data, "12345"),
-    ("Boolean in list", validator.validate_data, [True, 2, 3]),
-    ("Text as first value", validator.validate_data, ["a", 2, 3]),])
+# ======================================================
+# 3. DATA VALIDATION
+# ======================================================
 
-print("\n2. DESCRIPTIVE STATISTICS")
-show("Mean", descriptive.calculate_mean(scores_a))
-show("Median", descriptive.calculate_median(scores_a))
-show("Mode", descriptive.calculate_mode(scores_a))
-show("Range", descriptive.calculate_range(scores_a))
-show("Variance", descriptive.calculate_variance(scores_a))
-show("Standard deviation", descriptive.calculate_standard_deviation(scores_a))
-expect_errors([("Variance of one value", descriptive.calculate_variance, [5])])
+def data_validation():
+    print("\n--- DATA VALIDATION ---")
 
-# 3. Probability
-print("\n3. PROBABILITY CALCULATIONS")
-p_red = probability.calculate_probability(3, 10)  # 3 red marbles out of 10
-show("Probability of red", p_red)
-show("Complement", probability.calculate_complement(p_red))
-expect_errors([
-    ("Total is 0", probability.calculate_probability, 1, 0),
-    ("Favorable more than total", probability.calculate_probability, 11, 10),
-    ("Complement of 1.5", probability.calculate_complement, 1.5),])
+    validator = Validator()
+    data = get_data()
 
-# 4. Inferential statistics
-print("\n4. INFERENTIAL STATISTICS")
-for level in (0.95, 0.99):
-    low, high = inferential.calculate_confidence_interval(scores_a, level)
-    print(f"{level:.0%} confidence interval: {low:.2f} to {high:.2f}")
+    print("\nValidation Results:")
+    print("Numeric Data:", validator.isNumeric(data))
+    print("Has Invalid Values:", validator.hasInvalid(data))
 
-result = inferential.perform_t_test(scores_a, scores_b)
-show("T-test statistic", result.statistic)
-show("T-test p-value", result.pvalue)
-show("Degrees of freedom", result.df)
-print("Significant difference (p < 0.05):", result.pvalue < 0.05)
+# ======================================================
+# 4. DESCRIPTIVE STATISTICS
+# ======================================================
 
-expect_errors([
-    ("Confidence interval of one value", inferential.calculate_confidence_interval, [5]),
-    ("Confidence of 1.5", inferential.calculate_confidence_interval, scores_a, 1.5),
-    ("T-test with empty group", inferential.perform_t_test, scores_a, []),])
+def descriptive_statistics():
+    print("\n--- DESCRIPTIVE STATISTICS ---")
 
-# 5. Distributions
-print("\n5. STATISTICAL DISTRIBUTIONS")
-show("Normal at x = 0", distributions.normal_distribution(0))
-show("Normal at x = 1", distributions.normal_distribution(1))
-show("Normal (mean 100, sd 15) at x = 100", distributions.normal_distribution(100, 100, 15))
-show("Binomial (3 heads in 10 flips)", distributions.binomial_distribution(3, 10, 0.5))
-show("Binomial (5 heads in 10 flips)", distributions.binomial_distribution(5, 10, 0.5))
-show("Poisson (2 calls, rate 3)", distributions.poisson_distribution(2, 3))
-show("Poisson (0 calls, rate 3)", distributions.poisson_distribution(0, 3))
-expect_errors([
-    ("Standard deviation of 0", distributions.normal_distribution, 0, 0, 0),
-    ("More successes than trials", distributions.binomial_distribution, 11, 10, 0.5),
-    ("Probability of 1.2", distributions.binomial_distribution, 3, 10, 1.2),
-    ("Poisson x is a decimal", distributions.poisson_distribution, 2.5, 3),
-    ("Negative rate", distributions.poisson_distribution, 2, -1),])
+    data = get_data()
+    descriptive = Descriptive(data)
 
-# 6. OOP
-print("\n6. OOP TEST")
-expect_errors([("Create StatisticalMethod (abstraction)", Stats_Method)])
+    print("\nOriginal Data:", descriptive.data)
+    print("Mean:", descriptive.mean())
+    print("Median:", descriptive.median())
+    print("Mode:", descriptive.mode())
+    print("Variance:", descriptive.variance())
+    print("Standard Deviation:", descriptive.std_dev())
+    print("Ascending:", descriptive.sort_data())
+    print("Descending:", descriptive.sort_data("descending"))
 
-for obj in all_objects:
-    # inheritance and composition
-    private_name = f"_{type(obj).__name__}__validator"
-    print(f"{obj.name}: inherits StatisticalMethod = {isinstance(obj, Stats_Method)}, "
-          f"has DataValidator = {hasattr(obj, private_name)}")
+    print("\nComplete Results:")
+    print(descriptive.calculate())
 
-try:
-    descriptive.name = "Other"
-except AttributeError as error:
-    print("Cannot change name -> AttributeError:", error)
+# ======================================================
+# 5. PROBABILITY CALCULATIONS
+# ======================================================
 
-print("calculate() on each class:")
-show("  Descriptive", descriptive.calculate(scores_a))
-show("  Probability", probability.calculate([3, 10]))
-show("  Inferential", inferential.calculate(scores_a) if hasattr(inferential, "calculate") else "n/a")
-show("  Distributions", distributions.calculate([2, 3]))
+def probability_calculations():
+    print("\n--- PROBABILITY CALCULATIONS ---")
 
-print("\n7. ALL CLASSES TOGETHER")
-mean_a = descriptive.calculate_mean(scores_a)
-sd_a = descriptive.calculate_standard_deviation(scores_a)
-passed = sum(score >= 75 for score in scores_a)  # pass mark is 75
-p_pass = probability.calculate_probability(passed, len(scores_a))
-show("Students who passed", passed)
-show("P(pass)", p_pass)
-show("P(fail)", probability.calculate_complement(p_pass))
-show("P(exactly 3 of 5 pass)", distributions.binomial_distribution(3, 5, p_pass))
-show("Normal density at mean A", distributions.normal_distribution(mean_a, mean_a, sd_a))
+    data = get_data()
+    probability = Probability(data)
 
-print("\n8. KNOWN PROBLEM")
-expect_errors([("[1, 'a', 3] (should be rejected)", validator.validate_data, [1, "a", 3])])
+    print("\nStored Data:", probability.data)
+    print("Basic Probability:", probability.basic_prob())
 
-print("\n===== DEMO COMPLETED =====")
+    print("\nEnter probabilities for joint calculations.")
+
+    try:
+        p_a = float(input("Enter P(A): "))
+        p_b = float(input("Enter P(B): "))
+
+        print("Joint Probability:", probability.joint_prob(p_a, p_b))
+        print("Joint Complement:", probability.joint_comp(p_a, p_b))
+
+    except ValueError:
+        print("Invalid probability input.")
+
+# ======================================================
+# 6. INFERENTIAL STATISTICS
+# ======================================================
+
+def inferential_statistics():
+    print("\n--- INFERENTIAL STATISTICS ---")
+
+    data = get_data()
+    inferential = Inferential(data)
+
+    print("\nMean:", inferential.mean())
+
+    print("90% Confidence Interval:",
+          inferential.conf_int(0.90))
+
+    print("95% Confidence Interval:",
+          inferential.conf_int(0.95))
+
+    print("99% Confidence Interval:",
+          inferential.conf_int(0.99))
+
+    try:
+        pop_mean = float(input("\nEnter hypothesized population mean: "))
+        alpha = float(input("Enter significance level (e.g. 0.05): "))
+
+        print("\nHypothesis Test:")
+        print(inferential.h_test(pop_mean, alpha))
+
+    except ValueError:
+        print("Invalid input.")
+
+    print("\nComplete Results:")
+    print(inferential.calculate())
+
+# ======================================================
+# 7. STATISTICAL DISTRIBUTIONS
+# ======================================================
+
+def statistical_distributions():
+    print("\n--- STATISTICAL DISTRIBUTIONS ---")
+
+    data = get_data()
+    distributions = Distributions(data)
+
+    print("\nStored Data:", distributions.data)
+
+    try:
+        value = float(input("\nEnter a value for Normal Distribution: "))
+        print("Normal Distribution:",
+              distributions.normal_dist(value))
+
+        n = int(input("\nEnter number of trials for Binomial: "))
+        x = int(input("Enter number of successes: "))
+        p = float(input("Enter probability of success: "))
+
+        print("Binomial Distribution:",
+              distributions.binomial_dist(n, x, p))
+
+        lam = float(input("\nEnter lambda for Poisson: "))
+        k = int(input("Enter number of occurrences: "))
+
+        print("Poisson Distribution:",
+              distributions.poisson_dist(lam, k))
+
+    except ValueError:
+        print("Invalid input.")
+
+    print("\nComplete Normal Distribution Results:")
+    print(distributions.calculate())
+
+# ======================================================
+# 8. OBJECT-ORIENTED PROGRAMMING
+# ======================================================
+
+def oop_demonstration():
+    print("\n--- OBJECT-ORIENTED PROGRAMMING ---")
+
+    descriptive = Descriptive([10, 20, 30, 40, 50])
+    probability = Probability([1, 0, 1, 0, 1])
+    inferential = Inferential([10, 20, 30, 40, 50])
+    distributions = Distributions([10, 20, 30, 40, 50])
+
+    print("Descriptive Object:", type(descriptive).__name__)
+    print("Probability Object:", type(probability).__name__)
+    print("Inferential Object:", type(inferential).__name__)
+    print("Distributions Object:", type(distributions).__name__)
+
+    print("\nValidator Composition:")
+    print("Validator Object:",
+          type(descriptive._validator).__name__)
+
+# ======================================================
+# 9. MAIN MENU
+# ======================================================
+
+def main():
+
+    while True:
+        display_header()
+
+        print("\nMAIN MENU")
+        print("-" * 55)
+        print("1. Data Validation")
+        print("2. Descriptive Statistics")
+        print("3. Probability Calculations")
+        print("4. Inferential Statistics")
+        print("5. Statistical Distributions")
+        print("6. Object-Oriented Programming")
+        print("0. Exit")
+        print("-" * 55)
+
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            data_validation()
+        elif choice == "2":
+            descriptive_statistics()
+        elif choice == "3":
+            probability_calculations()
+        elif choice == "4":
+            inferential_statistics()
+        elif choice == "5":
+            statistical_distributions()
+        elif choice == "6":
+            oop_demonstration()
+        elif choice == "0":
+            print("\nThank you for using the Statistics Library!")
+            print("=" * 55)
+            break
+        else:
+            print("\nInvalid choice! Please select from 0 to 6.")
+
+        input("\nPress ENTER to return to the main menu...")
+
+# ======================================================
+# 10. PROGRAM EXECUTION
+# ======================================================
+
+if __name__ == "__main__":
+    main()
