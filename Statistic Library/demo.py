@@ -1,12 +1,11 @@
-from statistics_library import (DescriptiveStatistics, ProbabilityCalculations, InferentialStatistics,
-    StatisticalDistributions,)
+from statistics_library.core.stats_method import Stats_Method
+from statistics_library import (Validator, Descriptive, Probability, Inferential, Distributions,)
 
-
-validator = DataValidator()
-descriptive = DescriptiveStatistics()
-probability = ProbabilityCalculations()
-inferential = InferentialStatistics()
-distributions = StatisticalDistributions()
+validator = Validator()
+descriptive = Descriptive()
+probability = Probability()
+inferential = Inferential()
+distributions = Distributions()
 all_objects = [descriptive, probability, inferential, distributions]
 
 scores_a = [72, 85, 90, 66, 78, 85, 92, 70, 85, 60]
@@ -94,12 +93,12 @@ expect_errors([
 
 # 6. OOP
 print("\n6. OOP TEST")
-expect_errors([("Create StatisticalMethod (abstraction)", StatisticalMethod)])
+expect_errors([("Create StatisticalMethod (abstraction)", Stats_Method)])
 
 for obj in all_objects:
     # inheritance and composition
     private_name = f"_{type(obj).__name__}__validator"
-    print(f"{obj.name}: inherits StatisticalMethod = {isinstance(obj, StatisticalMethod)}, "
+    print(f"{obj.name}: inherits StatisticalMethod = {isinstance(obj, Stats_Method)}, "
           f"has DataValidator = {hasattr(obj, private_name)}")
 
 try:

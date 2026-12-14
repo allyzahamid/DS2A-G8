@@ -1,7 +1,4 @@
-from .statistical_method import StatisticalMethod
-from .data_validator import DataValidator
+from .stats_method import Stats_Method
+from .validator import Validator
 
-__all__ = [
-    "StatisticalMethod",
-    "DataValidator"
-]
+__all__ = ["Stats_Method", "Validator"]

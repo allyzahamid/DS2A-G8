@@ -1,16 +1,15 @@
-
 from statistics_library import (
-    DescriptiveStatistics,
-    ProbabilityCalculations,
-    InferentialStatistics,
-    StatisticalDistributions
+    Descriptive,
+    Probability,
+    Inferential,
+    Distributions
 )
 
 # Initialize the classes
-descriptive = DescriptiveStatistics()
-probability = ProbabilityCalculations()
-inferential = InferentialStatistics()
-distributions = StatisticalDistributions()
+descriptive = Descriptive()
+probability = Probability()
+inferential = Inferential()
+distributions = Distributions()
 
 
 # Sample data

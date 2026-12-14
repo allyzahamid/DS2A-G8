@@ -1,3 +1,3 @@
-from .statistical_distributions import StatisticalDistributions
+from .distributions import Distributions
 
-__all__ = ["StatisticalDistributions"]
+__all__ = ["Distributions"]

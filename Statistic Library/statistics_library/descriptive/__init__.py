@@ -1,3 +1,3 @@
-from .descriptive_statistics import DescriptiveStatistics 
+from .descriptive import Descriptive
 
-__all__ = ["DescriptiveStatistics"]
+__all__ = ["Descriptive"]

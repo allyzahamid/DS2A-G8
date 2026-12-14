@@ -1,3 +1,3 @@
-from .inferential_statistics import InferentialStatistics
+from .inferential import Inferential
 
-__all__ = ["InferentialStatistics"]
+__all__ = ["Inferential"]

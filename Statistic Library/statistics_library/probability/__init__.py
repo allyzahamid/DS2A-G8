@@ -1,3 +1,3 @@
-from .probability_calculations import ProbabilityCalculations
+from .probability import Probability
 
-__all__ = ["ProbabilityCalculations"]
+__all__ = ["Probability"]
