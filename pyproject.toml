@@ -18,10 +18,17 @@ authors = [
     { name = "Marie Eugenie Tesocan" },
 ]
 keywords = ["statistics", "library", "OOP"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
 dependencies = []
 
 [project.urls]
+Homepage = "https://github.com/allyzahamid/DS2A-G8"
 Repository = "https://github.com/allyzahamid/DS2A-G8"
+Issues = "https://github.com/allyzahamid/DS2A-G8/issues"
 
 [tool.setuptools.packages.find]
 where = ["Statistic Library"]
