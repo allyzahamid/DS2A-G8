@@ -37,7 +37,19 @@ A Core module validates the data and provides a shared parent class for the four
 - Python 3.8 or later
 - No third-party packages
 
-### Steps
+### Install from PyPI
+
+```bash
+pip install statly-ds2a-g8
+```
+
+After installing, import it in Python:
+
+```python
+import statistics_library
+```
+
+### Run the Demo from Source
 
 1. Clone the repository.
 
